@@ -326,7 +326,7 @@ struct JobAllocBlock {
   }
   /* if all freed, delete the block */
   void deref( void ) {
-    uint32_t left = this->ref_count.fetch_sub( 1, std::memory_order_relaxed );
+    uint32_t left = this->ref_count.fetch_sub( 1, std::memory_order_acq_rel );
     if ( left == 1 )
       delete this;
   }
